@@ -9,11 +9,11 @@ import App from './components/App'
 import './index.css'
 import { Provider } from 'react-redux'
 
+const token = import.meta.env.VITE_GRAPHQL_API_KEY
+
 const client = new ApolloClient({
   uri: 'https://api.github.com/graphql',
-  headers: {
-    authorization: `Bearer ${import.meta.env.VITE_GRAPHQL_API_KEY}`
-  },
+  headers: token ? { authorization: `Bearer ${token}` } : {},
   cache: new InMemoryCache()
 })
 

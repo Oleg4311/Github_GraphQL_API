@@ -23,38 +23,41 @@ export default function Main(): ReactElement {
   const [requestRepo, setRequestRepo] = useState<string>(lastRequest);
   const [currentPage, setPage] = useState<number>(Number(lastPage));
 
-  const setRequest = (currentRequest: string): void => {
-    sessionStorage.setItem("lastRequest", currentRequest);
-    setRequestRepo(currentRequest);
-  };
-
   const setPageRepo = (page: number): void => {
     sessionStorage.setItem("lastPage", String(page));
     setPage(page);
   };
 
-  const { loading, error, data } = lastRequest
-    ? getQuery(GET_REPOS, {
-        variables: {
-          getQuery: `${requestRepo} sort:stars`,
-        },
-      })
-    : getQuery(MY_REPOS);
+  const setRequest = (currentRequest: string): void => {
+    sessionStorage.setItem("lastRequest", currentRequest);
+    setRequestRepo(currentRequest);
+    setPageRepo(1);
+  };
 
-  if (error) {
-    return <h2 className={styles.h2_error}>{error.message}</h2>;
-  }
+  // Без поискового запроса показываются репозитории пользователя из настроек.
+  const { loading, error, data } = getQuery(
+    requestRepo ? GET_REPOS : MY_REPOS,
+    requestRepo
+      ? { variables: { getQuery: `${requestRepo} sort:stars` } }
+      : undefined
+  );
 
   const pages =
     data && getRepoByPages(data.search.nodes, data.search.repositoryCount);
 
-  let allRepos = pages?.repos;
-
   useEffect(() => {
-    if (allRepos) {
-      dispatch({ type: "INIT_MY_LIST", payload: allRepos });
+    if (pages) {
+      dispatch({ type: "INIT_MY_LIST", payload: pages.repos });
     }
   }, [data]);
+
+  if (error) {
+    return (
+      <h2 className={styles.h2_error}>
+        {error.message}. Проверьте VITE_GRAPHQL_API_KEY в файле .env.
+      </h2>
+    );
+  }
 
   return (
     <SearchContext.Provider value={{ requestRepo, setRequest }}>
@@ -65,7 +68,7 @@ export default function Main(): ReactElement {
       ) : (
         <>
           <Repos repos={myList[currentPage - 1]} />
-          {pages.count > 1 && (
+          {pages && pages.count > 1 && (
             <Paginator
               pages={pages.count}
               currentPage={currentPage}
