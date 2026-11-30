@@ -34,10 +34,10 @@ node --test               # тесты, нужен Node.js 22.18+
 - ESLint настроен в репозитории, но код под его правила не приведён.
 - Часть интерфейса на английском; зависимости не обновлялись, среди них есть неиспользуемые.
 
-## Доработки (2026, с помощью Claude Code)
+## Доработки (2026)
 
 Исправлены падение главной страницы при ошибке API (нарушался порядок хуков), пустой экран после нового поиска с дальней страницы и падение карточки репозитория без коммитов; без токена не отправляется заголовок авторизации. Добавлены тесты и CI. Состояние до доработок отмечено тегом `original`.
 
 ## English
 
-A 2023 project: GitHub repository search over the GraphQL API (React, TypeScript, Vite, Apollo, Redux Toolkit). Copy `.env.example` to `.env`, add your login and a read-only token, then `npm ci && npm run dev`. The token is bundled into client code, so do not publish a build that contains it. In 2026, with Claude Code, crash bugs were fixed and tests and CI were added; the app was checked against mocked API responses only.
+A 2023 project: GitHub repository search over the GraphQL API (React, TypeScript, Vite, Apollo, Redux Toolkit). Copy `.env.example` to `.env`, add your login and a read-only token, then `npm ci && npm run dev`. The token is bundled into client code, so do not publish a build that contains it. In 2026, crash bugs were fixed and tests and CI were added; the app was checked against mocked API responses only.
