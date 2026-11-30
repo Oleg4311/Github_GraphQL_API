@@ -23,14 +23,17 @@ export default function Card(): ReactElement {
 		return <h3 className={styles.h3}>Loading...</h3>;
 	}
 
-	return data ? (
+	return data?.node ? (
 		<article className={styles.article}>
 			<h1 className={styles.h1}>
 				<a href={data.node.url}>{data.node.name}</a>
 			</h1>
 			<small>Stars - {data.node.stargazers.totalCount}</small>
 			<br />
-			<small>Last commit - {stringifyDate(data.node.defaultBranchRef.target.committedDate)}</small>
+			<small>
+				Last commit -{" "}
+				{data.node.defaultBranchRef ? stringifyDate(data.node.defaultBranchRef.target.committedDate) : `none`}
+			</small>
 			<br />
 			<small>
 				Author -{" "}
